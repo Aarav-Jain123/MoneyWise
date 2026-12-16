@@ -5,7 +5,6 @@ const inID = document.getElementById('in')
 const outID = document.getElementById('out')
 const categoryID = document.getElementById('category')
 const noteID = document.getElementById('note')
-const transactionsListName = document.getElementsByName('transactions-list')
 
 pocketMoneyForm.addEventListener('submit',  (e) => {
     e.preventDefault()
@@ -36,7 +35,7 @@ function localStorageSetItem(date, amount, category, money, note) {
         "note": note,
     }
     let localStoragVarName = new Date()
-    let dmy = `${localStoragVarName.getTime()}`
+    let dmy = `transaction_${localStoragVarName.getTime()}`
     console.log(dmy)
     localStorage.setItem(dmy, JSON.stringify(accountDict))
 

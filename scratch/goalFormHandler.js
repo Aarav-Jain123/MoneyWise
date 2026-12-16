@@ -49,7 +49,7 @@ function localStorageSetItem(date, amount) {
         "amount": amount,
     }
     let localStoragVarName = new Date()
-    let dmy = `goal${localStoragVarName.getTime()}`
+    let dmy = `goal_${localStoragVarName.getTime()}`
     console.log(dmy)
     localStorage.setItem(dmy, JSON.stringify(accountDict))
 
