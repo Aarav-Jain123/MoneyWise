@@ -7,6 +7,11 @@
     <title>Money wise</title>
 </head>
 <body>
+    <form id="goal-form">
+        <label for="goal">Your saving monthly goal</label>
+        <input type="number" name="goal" id="goal" min="0">
+    </form>
+
     <form id="pocket-money-form">
     <label for="amount">Amount</label>
     <input type="number" id="amount" name="amount" placeholder="amount" min="0" required /><br/>
@@ -33,7 +38,7 @@
     </select><br/>
     
     <label for="note">Note</label>
-    <textarea name="note" id="note" placeholder="Brief description..."></textarea><br/>
+    <textarea name="note" id="note" placeholder="Brief description..." required></textarea><br/>
     <button type="submit">submit</button>
     </form>
     <hr>
