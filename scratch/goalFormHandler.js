@@ -26,4 +26,17 @@ goalForm.addEventListener("submit", (e) => {
       currentDate.getDate()
     );
 
+    const [year, month, day] = deadlineValue.split("-").map(Number);
+    const goalDeadlineUTC = Date.UTC(year, month - 1, day);
+
+    const millisecondsPerDay = 1000 * 60 * 60 * 24;
+    const noOfDays = Math.floor((goalDeadlineUTC - currentUTC) / millisecondsPerDay);
+
+    if (noOfDays <= 0) {
+      errorMessage.textContent = "Please select a deadline in the future.";
+      return;
+    }
+
+    const dailyTarget = (goalAmount / noOfDays).toFixed(2);
+    goalAlertID.textContent = `Save ₹${dailyTarget} per day for ${noOfDays} days.`;
 });
