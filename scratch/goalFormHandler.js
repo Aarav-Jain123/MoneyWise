@@ -39,4 +39,18 @@ goalForm.addEventListener("submit", (e) => {
 
     const dailyTarget = (goalAmount / noOfDays).toFixed(2);
     goalAlertID.textContent = `Save ₹${dailyTarget} per day for ${noOfDays} days.`;
+
+    localStorageSetItem(deadlineValue, goalAmount)
 });
+
+function localStorageSetItem(date, amount) {
+    let accountDict = {
+        "date": date,
+        "amount": amount,
+    }
+    let localStoragVarName = new Date()
+    let dmy = `goal${localStoragVarName.getTime()}`
+    console.log(dmy)
+    localStorage.setItem(dmy, JSON.stringify(accountDict))
+
+}
