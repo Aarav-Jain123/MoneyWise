@@ -24,7 +24,7 @@ pocketMoneyForm.addEventListener('submit',  (e) => {
     else {
         money = "error";
     }
-    console.log(amount, date, category, note, money)
+    // localStorageSetItem(date, amount, category, money, note)
 });
 
 function localStorageSetItem(date, amount, category, money, note) {
@@ -41,3 +41,5 @@ function localStorageSetItem(date, amount, category, money, note) {
     localStorage.setItem(dmy, accountDict)
 
 }
+
+// later link the local storage func, testin just for now
