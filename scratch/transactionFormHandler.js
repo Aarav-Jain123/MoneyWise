@@ -1,5 +1,3 @@
-// const inputIncome = 500;
-// localStorage.setItem('monthly_income', inputIncome);
 const pocketMoneyForm = document.getElementById('pocket-money-form')
 const amountId = document.getElementById("amount")
 const dateID = document.getElementById('date') 
