@@ -25,7 +25,7 @@ pocketMoneyForm.addEventListener('submit',  (e) => {
         money = "error";
     }
     // localStorageSetItem(date, amount, category, money, note)
-    
+
 });
 
 function localStorageSetItem(date, amount, category, money, note) {
@@ -39,7 +39,7 @@ function localStorageSetItem(date, amount, category, money, note) {
     let localStoragVarName = new Date()
     let dmy = `${localStoragVarName.getTime()}`
     console.log(dmy)
-    localStorage.setItem(dmy, accountDict)
+    localStorage.setItem(dmy, JSON.stringify(accountDict))
 
 }
 
