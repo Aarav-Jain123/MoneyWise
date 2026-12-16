@@ -38,6 +38,6 @@ function localStorageSetItem(date, amount, category, money, note) {
     let localStoragVarName = new Date()
     let dmy = `${localStoragVarName.getTime()}`
     console.log(dmy)
-    localStorage.setItem()
+    localStorage.setItem(dmy, accountDict)
 
 }
