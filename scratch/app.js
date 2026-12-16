@@ -25,6 +25,7 @@ pocketMoneyForm.addEventListener('submit',  (e) => {
         money = "error";
     }
     // localStorageSetItem(date, amount, category, money, note)
+    
 });
 
 function localStorageSetItem(date, amount, category, money, note) {
