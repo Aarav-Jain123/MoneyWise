@@ -14,7 +14,7 @@ pocketMoneyForm.addEventListener('submit',  (e) => {
     let amount = amountId.value;
     let date = dateID.value // look how to convert it into string
     let category = categoryID.value;
-    let note = noteID.value
+    let note = noteID.value.length === 0 ? 'No description' : noteID.value
     let money;
     if (inID.checked){
         money = "in"
@@ -27,7 +27,6 @@ pocketMoneyForm.addEventListener('submit',  (e) => {
     }
     window.location.reload();
     // localStorageSetItem(date, amount, category, money, note)
-
 });
 
 function localStorageSetItem(date, amount, category, money, note) {
@@ -45,4 +44,3 @@ function localStorageSetItem(date, amount, category, money, note) {
 
 }
 
-// later link the local storage func, testin just for now
