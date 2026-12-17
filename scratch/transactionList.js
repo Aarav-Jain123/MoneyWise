@@ -1,10 +1,10 @@
-const transactionsListName = document.getElementsByName('transactions-list')
+const transactionsListName = document.getElementsByName('transactions-list')[0]
 
 function extractTransactions(){
     const transactions = [];
 
 for (const [key, value] of Object.entries(localStorage)) {
-  if (key.startsWith("transactions_")) {
+  if (key.startsWith("transaction_")) {
       const parsed = JSON.parse(value);
       transactions.push({ id: key, ...parsed }); 
     } 
@@ -12,10 +12,12 @@ for (const [key, value] of Object.entries(localStorage)) {
   return transactions;
 }
 
-console.log(transactions); 
 function listtransactions(transactions, noOfTransactions) {
-    for (transaction = 0; transactions.length < noOfTransactions; transactions++) {
+    for (let transaction = 0; transaction < noOfTransactions; transaction++) {
         let htmlString = '';
-        htmlString += `<li class="transactions-list-item" id="${transactions[i].id}">${transactions[i].date}; Amount: ${transactions[i].amount}; Category: ${transactions[i].category}; Money in/out: ${transactions[i].money};</li>`
+        htmlString += `<li name="transactions-list-item" id="${transactions[transaction].id}">${transactions[transaction].date}; Amount: ${transactions[transaction].amount}; Category: ${transactions[transaction].category}; Money in/out: ${transactions[transaction].money};</li>`
+        transactionsListName.innerHTML = htmlString
     }
 }
+
+listtransactions(extractTransactions(), 1)

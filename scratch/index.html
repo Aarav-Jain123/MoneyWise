@@ -8,7 +8,7 @@
 </head>
 <body>
     <form id="goal-form">
-        <label for="goal">Your saving goal: </label>
+        <label for="goal-amount">Your saving goal: </label>
         <input type="number" name="goal-amount" id="goal-amount" min="1"><br/>
 
         <label for="goal-deadline">Goal deadline</label>
@@ -55,15 +55,15 @@
   <div class="card-header">
     Transactions
   </div>
-  <ul name="transactions-list">
+  <ul name="transactions-list" id="transactions-list">
     <!-- <li class="transactions-list-item"></li> -->
   </ul>
 </div>
 
+    <script type="module" src="transactionList.js"></script> 
 
     <script type="module" src="transactionFormHandler.js"></script>
     <script type="module" src="goalFormHandler.js"></script>
-    <script type="module" src="transactionList.js"></script> 
 
 </body>
 </html>

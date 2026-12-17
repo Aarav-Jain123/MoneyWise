@@ -23,7 +23,7 @@ pocketMoneyForm.addEventListener('submit',  (e) => {
         money = "error";
     }
     window.location.reload();
-    // localStorageSetItem(date, amount, category, money, note)
+    localStorageSetItem(date, amount, category, money, note)
 });
 
 function localStorageSetItem(date, amount, category, money, note) {
