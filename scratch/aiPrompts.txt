@@ -1,0 +1,1 @@
+-- In course of this project, these will be all the prompts I have given to AI to assist me during the build of this project.
