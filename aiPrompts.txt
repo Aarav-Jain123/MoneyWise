@@ -15,3 +15,9 @@ To Chatgpt-6 instant:
 
 To GPT-6-Luna:
 add dark mode
+
+To GPT-6 Luna:
+Look at the repo and create README with the app description, features, screenshots, and every tool/library used.
+
+To GPT-6 Luna:
+In my recent transactions history card, i can have 100s of transactions accumulating overtime, so by default it should show first 5 transactions and there should be a button showing 5 more transactions. Everytime i press it should show 5 older transactions and so on
