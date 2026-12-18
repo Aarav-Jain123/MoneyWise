@@ -1,33 +1,72 @@
-const transactionsListName = document.getElementsByName('transactions-list')[0]
+const transactionsList = document.getElementById("transactions-list");
+const transactionSearch = document.getElementById("transaction-search");
 
-function extractTransactions(){
+function extractTransactions() {
     const transactions = [];
 
-for (const [key, value] of Object.entries(localStorage)) {
-  if (key.startsWith("transaction_")) {
-      const parsed = JSON.parse(value);
-      transactions.push({ id: key, ...parsed }); 
-    } 
-  }
-  return transactions;
+    for (const [id, value] of Object.entries(localStorage)) {
+        if (id.startsWith("transaction_")) {
+            transactions.push({ id, ...JSON.parse(value) });
+        }
+    }
+
+    return transactions;
 }
 
-function listtransactions(transactions, noOfTransactions) {
-    for (let transaction = 0; transaction < noOfTransactions; transaction++) {
-        let htmlString = '';
-        htmlString += `<li name="transactions-list-item" id="${transactions[transaction].id}">${transactions[transaction].date}; Amount: ${transactions[transaction].amount}; Category: ${transactions[transaction].category}; Money in/out: ${transactions[transaction].money}; <button type="button" onclick="deleteTransaction('${transactions[transaction].id}')">Delete</button></li>`
-        transactionsListName.innerHTML = htmlString
+function listTransactions(transactions) {
+    transactionsList.replaceChildren();
+
+    if (transactions.length === 0) {
+        const emptyMessage = document.createElement("li");
+        emptyMessage.textContent = transactionSearch.value.trim()
+            ? "No matching transactions."
+            : "No transactions yet.";
+        transactionsList.appendChild(emptyMessage);
+        return;
+    }
+
+    for (const transaction of transactions) {
+        const item = document.createElement("li");
+        item.id = transaction.id;
+        item.setAttribute("name", "transactions-list-item");
+        item.append(
+            document.createTextNode(
+                `${transaction.date}; Amount: ${transaction.amount}; Category: ${transaction.category}; Money in/out: ${transaction.money}; `
+            )
+        );
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", () => {
+            document.dispatchEvent(
+                new CustomEvent("transaction-edit", { detail: transaction })
+            );
+        });
+        item.appendChild(editButton);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => deleteTransaction(transaction.id));
+        item.appendChild(deleteButton);
+        transactionsList.appendChild(item);
     }
 }
 
 function deleteTransaction(id) {
-    const key = "transaction"; // change to your localStorage key
-    const stored = JSON.parse(localStorage.getItem(key)) || [];
-    const updated = stored.filter(item => String(item.id) !== String(id));
-    localStorage.setItem(key, JSON.stringify(updated));
-
-    const card = document.getElementById(id);
-    if (card) card.remove();
+    localStorage.removeItem(id);
+    document.getElementById(id)?.remove();
 }
 
-listtransactions(extractTransactions(), 1)
+function filterTransactions() {
+    const query = transactionSearch.value.trim().toLowerCase();
+    const matchingTransactions = extractTransactions().filter((transaction) =>
+        [transaction.date, transaction.amount, transaction.category, transaction.money, transaction.note]
+            .some((value) => String(value ?? "").toLowerCase().includes(query))
+    );
+    listTransactions(matchingTransactions);
+}
+
+transactionSearch.addEventListener("input", filterTransactions);
+filterTransactions();

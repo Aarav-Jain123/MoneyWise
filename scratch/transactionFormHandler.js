@@ -1,43 +1,51 @@
-const pocketMoneyForm = document.getElementById('pocket-money-form')
-const amountId = document.getElementById("amount")
-const dateID = document.getElementById('date') 
-const inID = document.getElementById('in')
-const outID = document.getElementById('out')
-const categoryID = document.getElementById('category')
-const noteID = document.getElementById('note')
+const pocketMoneyForm = document.getElementById("pocket-money-form");
+const amountInput = document.getElementById("amount");
+const dateInput = document.getElementById("date");
+const inInput = document.getElementById("in");
+const outInput = document.getElementById("out");
+const categoryInput = document.getElementById("category");
+const noteInput = document.getElementById("note");
+const submitButton = document.getElementById("transaction-submit");
+const cancelEditButton = document.getElementById("cancel-transaction-edit");
 
-pocketMoneyForm.addEventListener('submit',  (e) => {
-    e.preventDefault()
-    let amount = amountId.value;
-    let date = dateID.value // look how to convert it into string
-    let category = categoryID.value;
-    let note = noteID.value.length === 0 ? 'No description' : noteID.value
-    let money;
-    if (inID.checked){
-        money = "in"
-    }
-    else if (outID.checked){
-        money = "out";
-    }
-    else {
-        money = "error";
-    }
-    window.location.reload();
-    localStorageSetItem(date, amount, category, money, note)
+let editingTransactionId = null;
+
+document.addEventListener("transaction-edit", (event) => {
+    const transaction = event.detail;
+    editingTransactionId = transaction.id;
+    amountInput.value = transaction.amount;
+    dateInput.value = transaction.date;
+    categoryInput.value = transaction.category;
+    noteInput.value = transaction.note === "No description" ? "" : transaction.note ?? "";
+    inInput.checked = transaction.money === "in";
+    outInput.checked = transaction.money === "out";
+    submitButton.textContent = "Save changes";
+    cancelEditButton.hidden = false;
 });
 
-function localStorageSetItem(date, amount, category, money, note) {
-    let accountDict = {
-        "date": date,
-        "amount": amount,
-        "category": category,
-        "money": money,
-        "note": note,
-    }
-    let localStoragVarName = new Date()
-    let dmy = `transaction_${localStoragVarName.getTime()}`
-    console.log(dmy)
-    localStorage.setItem(dmy, JSON.stringify(accountDict))
+cancelEditButton.addEventListener("click", () => {
+    editingTransactionId = null;
+    pocketMoneyForm.reset();
+    submitButton.textContent = "Submit";
+    cancelEditButton.hidden = true;
+});
 
+pocketMoneyForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const amount = amountInput.value;
+    const date = dateInput.value;
+    const category = categoryInput.value;
+    const note = noteInput.value.length === 0 ? "No description" : noteInput.value;
+    const money = inInput.checked ? "in" : "out";
+
+    saveTransaction(date, amount, category, money, note, editingTransactionId);
+    window.location.reload();
+});
+
+function saveTransaction(date, amount, category, money, note, id) {
+    const transaction = { date, amount, category, money, note };
+    const transactionId = id || `transaction_${Date.now()}`;
+    localStorage.setItem(transactionId, JSON.stringify(transaction));
 }
 

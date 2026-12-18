@@ -48,7 +48,8 @@
     
     <label for="note">Note</label>
     <textarea name="note" id="note" placeholder="Brief description..."></textarea><br/>
-    <button type="submit">submit</button>
+    <button type="submit" id="transaction-submit">Submit</button>
+    <button type="button" id="cancel-transaction-edit" hidden>Cancel edit</button>
     </form>
     <hr>
 
@@ -56,6 +57,8 @@
   <div class="card-header">
     Transactions
   </div>
+  <label for="transaction-search">Search transactions</label>
+  <input type="search" id="transaction-search" placeholder="Search date, amount, category, or note">
   <ul name="transactions-list" id="transactions-list">
     <!-- <li class="transactions-list-item"></li> -->
   </ul>
