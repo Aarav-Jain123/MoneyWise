@@ -10,7 +10,20 @@ function extractTransactions() {
         }
     }
 
-    return transactions;
+    return transactions.sort((a, b) => {
+        const dateOrder = String(b.date ?? "").localeCompare(
+            String(a.date ?? "")
+        );
+        if (dateOrder !== 0) return dateOrder;
+
+        const aTimestamp = Number(a.id.slice("transaction_".length));
+        const bTimestamp = Number(b.id.slice("transaction_".length));
+        if (Number.isFinite(aTimestamp) && Number.isFinite(bTimestamp)) {
+            return bTimestamp - aTimestamp;
+        }
+
+        return String(b.id).localeCompare(String(a.id));
+    });
 }
 
 function listTransactions(transactions) {

@@ -84,6 +84,7 @@
     <meta name="theme-color" content="#f7f5ff">
     <title>MoneyWise | My Smart Piggy Bank</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="theme.js"></script>
 </head>
 <body>
     <div class="app-shell">
@@ -115,7 +116,13 @@
                     <h1>Hey, money manager! <span>👋</span></h1>
                     <p class="subtitle">Here's how your pocket money is doing.</p>
                 </div>
-                <div class="topbar-pig">🐽</div>
+                <div class="topbar-actions">
+                    <button id="theme-toggle" class="theme-toggle" type="button"
+                        aria-label="Switch to dark mode" aria-pressed="false">
+                        🌙 Dark mode
+                    </button>
+                    <div class="topbar-pig">🐽</div>
+                </div>
             </header>
 
             <section id="overview">
@@ -156,6 +163,43 @@
                     </article>
                 </div>
 
+                <article class="panel budget-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Monthly spending budget</h2>
+                            <p id="budget-month-label">Set a limit and keep your spending on track.</p>
+                        </div>
+                        <span class="panel-icon">🧾</span>
+                    </div>
+
+                    <div class="budget-layout">
+                        <form id="budget-form" class="budget-form">
+                            <div class="field-group">
+                                <label for="monthly-budget-amount">Monthly budget (₹)</label>
+                                <input type="number" id="monthly-budget-amount" min="1" step="0.01" placeholder="e.g. 5000" required>
+                            </div>
+                            <div class="budget-actions">
+                                <button type="submit" class="primary-button">Save budget</button>
+                                <button type="button" id="clear-budget" class="secondary-button" hidden>Clear</button>
+                            </div>
+                        </form>
+
+                        <div class="budget-status">
+                            <div class="budget-status-heading">
+                                <strong id="budget-summary">Set a budget to track monthly spending.</strong>
+                                <strong id="budget-percentage"></strong>
+                            </div>
+                            <div id="monthly-budget-progress" class="goal-progress-track budget-progress-track"
+                                role="progressbar" aria-label="Monthly budget used" aria-valuemin="0"
+                                aria-valuemax="100" aria-valuenow="0" aria-valuetext="No budget set"
+                                aria-disabled="true">
+                                <div id="monthly-budget-progress-fill" class="goal-progress-fill"></div>
+                            </div>
+                            <p id="budget-status-message" class="goal-progress-caption"></p>
+                        </div>
+                    </div>
+                </article>
+
                 <div class="charts-grid">
                     <article class="panel activity-panel">
                         <div class="panel-heading">
@@ -194,6 +238,41 @@
                             </div>
                         </div>
                     </article>
+                </div>
+
+                <article class="panel savings-milestones-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Overall savings milestones <span>🏅</span></h2>
+                            <p>Milestones for your unspent balance across all transactions—not individual goals.</p>
+                        </div>
+                        <span class="panel-icon">🐷</span>
+                    </div>
+                    <div class="savings-milestone-summary">
+                        <strong id="overall-savings-total">₹0 saved</strong>
+                        <p id="next-savings-milestone" class="goal-progress-caption"></p>
+                    </div>
+                    <div id="overall-savings-milestones" class="savings-milestones"
+                        aria-label="Overall savings milestones"></div>
+                    <p class="savings-milestone-note">
+                        Badges stay unlocked after you reach each savings milestone.
+                    </p>
+                </article>
+            </section>
+
+            <section class="panel streak-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>No-spend streak <span>🔥</span></h2>
+                        <p>Consecutive days without a recorded expense.</p>
+                    </div>
+                    <span class="panel-icon">🌱</span>
+                </div>
+                <div class="streak-summary">
+                    <strong id="no-spend-count">0 days</strong>
+                    <p id="no-spend-message" class="goal-progress-caption">
+                        Add transactions to start tracking your streak.
+                    </p>
                 </div>
             </section>
 
@@ -236,6 +315,20 @@
                 </div>
 
                 <div id="goal-progress-list" class="goal-progress-list"></div>
+            </section>
+
+            <section class="panel coach-panel" aria-labelledby="coach-title">
+                <div class="panel-heading">
+                    <div>
+                        <h2 id="coach-title">Your money coach <span>💡</span></h2>
+                        <p>Practical suggestions based on your budget, spending, and goals.</p>
+                    </div>
+                    <span class="panel-icon">🧠</span>
+                </div>
+                <p class="coach-privacy-note">
+                    Private, rule-based tips generated in this browser. Your financial data is not sent to an AI service.
+                </p>
+                <div id="coach-insights" class="coach-insights" aria-live="polite"></div>
             </section>
 
             <section class="panel transaction-panel" id="transactions">

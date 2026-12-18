@@ -15,6 +15,7 @@
     --surface: #ffffff;
     --background: #f7f6fc;
     --border: #eeecf5;
+    --chart-empty: #eae7f2;
     --shadow: 0 8px 30px rgba(51, 39, 105, 0.055);
     --radius: 22px;
 }
@@ -213,6 +214,26 @@ h1 {
     transform: rotate(5deg);
 }
 
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.theme-toggle {
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.theme-toggle:hover {
+    background: var(--purple-soft);
+}
+
 .section-heading,
 .panel-heading {
     display: flex;
@@ -400,7 +421,7 @@ h1 {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: conic-gradient(#eae7f2 0deg 360deg);
+    background: conic-gradient(var(--chart-empty) 0deg 360deg);
 }
 
 .donut-hole {
@@ -908,5 +929,356 @@ textarea {
     margin: 8px 0;
     color: #858198;
     font-size: 11px;
+}
+
+.budget-layout {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.8fr) minmax(0, 1.2fr);
+    align-items: end;
+    gap: 20px;
+}
+
+.budget-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 10px;
+}
+
+.budget-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.budget-status-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 12px;
+}
+
+.budget-status-heading strong:first-child {
+    overflow-wrap: anywhere;
+}
+
+.budget-progress-track {
+    margin-top: 12px;
+}
+
+.streak-summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 14px;
+    background: #f3f0ff;
+}
+
+.streak-summary strong {
+    color: var(--purple-dark);
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    white-space: nowrap;
+}
+
+.streak-summary p {
+    margin: 0;
+}
+
+.coach-privacy-note {
+    margin: -8px 0 16px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.coach-insights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+}
+
+.coach-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid #eeeaf5;
+    border-radius: 13px;
+    background: #fcfbff;
+}
+
+.coach-tip-icon {
+    flex: 0 0 auto;
+    font-size: 18px;
+}
+
+.coach-tip p {
+    margin: 0;
+    color: #666178;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.savings-milestone-summary {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.savings-milestone-summary strong {
+    color: var(--purple-dark);
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.savings-milestone-summary p {
+    margin: 0;
+}
+
+.savings-milestones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 9px 0;
+}
+
+.savings-milestones-panel {
+    margin-top: 20px;
+}
+
+.savings-milestone-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.milestone-badge {
+    padding: 7px 10px;
+    border: 1px solid #e9e6f0;
+    border-radius: 999px;
+    background: #f7f6fc;
+    color: #aaa5bd;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.milestone-badge.earned {
+    border-color: #f2d78a;
+    background: #fff3ce;
+    color: #86651a;
+}
+
+@media (max-width: 720px) {
+    .budget-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .streak-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 460px) {
+    .budget-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #f3f0fb;
+    --muted: #b4afc5;
+    --purple: #8f7cf0;
+    --purple-dark: #b4a7ff;
+    --purple-soft: #332d4b;
+    --mint: #203b33;
+    --mint-dark: #75d6ac;
+    --coral: #442d31;
+    --coral-dark: #ff9a87;
+    --yellow: #44391f;
+    --surface: #211f2e;
+    --background: #171622;
+    --border: #39364b;
+    --chart-empty: #39364b;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .goal-progress-item,
+html[data-theme="dark"] .goal-list > *,
+html[data-theme="dark"] #transactions-list li {
+    border-color: var(--border);
+    background: var(--surface);
+}
+
+html[data-theme="dark"] .brand-icon,
+html[data-theme="dark"] .topbar-pig,
+html[data-theme="dark"] .panel-icon {
+    background: #302b44;
+}
+
+html[data-theme="dark"] .tip-card,
+html[data-theme="dark"] .goal-intro {
+    background: #373020;
+}
+
+html[data-theme="dark"] .tip-card p,
+html[data-theme="dark"] .goal-intro p {
+    color: #d0c4a4;
+}
+
+html[data-theme="dark"] .sidebar-label,
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .sidebar-footer,
+html[data-theme="dark"] .updated-label,
+html[data-theme="dark"] .summary-note,
+html[data-theme="dark"] .category-legend-item,
+html[data-theme="dark"] .field-group label,
+html[data-theme="dark"] .search-label,
+html[data-theme="dark"] .goal-progress-caption,
+html[data-theme="dark"] .empty-chart,
+html[data-theme="dark"] .coach-privacy-note,
+html[data-theme="dark"] .savings-milestone-note,
+html[data-theme="dark"] .page-footer {
+    color: #b4afc5;
+}
+
+html[data-theme="dark"] .summary-label,
+html[data-theme="dark"] .goal-progress-top,
+html[data-theme="dark"] .budget-status-heading,
+html[data-theme="dark"] .category-legend-item strong {
+    color: #e2def0;
+}
+
+html[data-theme="dark"] .nav-link {
+    color: #b4afc5;
+}
+
+html[data-theme="dark"] .goal-progress-top strong:last-child {
+    color: #b4a7ff;
+}
+
+html[data-theme="dark"] .balance-card {
+    border-color: #41395c;
+    background: #2c2743;
+}
+
+html[data-theme="dark"] .income-card {
+    border-color: #315343;
+    background: #203b33;
+}
+
+html[data-theme="dark"] .expense-card {
+    border-color: #594047;
+    background: #442d31;
+}
+
+html[data-theme="dark"] .goals-panel {
+    background: var(--surface);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .direction-option span {
+    border-color: #464258;
+    background: #191824;
+    color: var(--ink);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #918ba3;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+    border-color: #a99bef;
+}
+
+html[data-theme="dark"] .income-option input:checked + span {
+    border-color: #427e63;
+    background: #203b33;
+    color: #8fe2ba;
+}
+
+html[data-theme="dark"] .expense-option input:checked + span {
+    border-color: #87535a;
+    background: #442d31;
+    color: #ffb0a1;
+}
+
+html[data-theme="dark"] .secondary-button {
+    background: #39364b;
+    color: #e2def0;
+}
+
+html[data-theme="dark"] .secondary-button:hover,
+html[data-theme="dark"] #transactions-list li button,
+html[data-theme="dark"] .goal-list button {
+    background: #39334f;
+    color: #d3cbff;
+}
+
+html[data-theme="dark"] .goal-progress-track {
+    background: #39364b;
+}
+
+html[data-theme="dark"] .streak-summary,
+html[data-theme="dark"] .coach-tip {
+    border-color: var(--border);
+    background: #2b283b;
+}
+
+html[data-theme="dark"] .coach-tip p {
+    color: #d1ccde;
+}
+
+html[data-theme="dark"] .donut-hole {
+    background: var(--surface);
+}
+
+html[data-theme="dark"] .milestone-badge {
+    border-color: #464258;
+    background: #302d40;
+    color: #b4afc5;
+}
+
+html[data-theme="dark"] .milestone-badge.earned {
+    border-color: #75602d;
+    background: #44391f;
+    color: #f4d889;
+}
+
+html[data-theme="dark"] .weekly-chart svg line {
+    stroke: #39364b;
+}
+
+html[data-theme="dark"] .weekly-chart svg text {
+    fill: #b4afc5;
+}
+
+html[data-theme="dark"] .error-message {
+    color: #ff9a87;
+}
+
+@media (max-width: 460px) {
+    .topbar-actions {
+        gap: 8px;
+    }
+
+    .theme-toggle {
+        padding: 8px;
+        font-size: 10px;
+    }
 }
 
