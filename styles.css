@@ -733,6 +733,10 @@ textarea {
     list-style: none;
 }
 
+#show-more-transactions {
+    margin-top: 12px;
+}
+
 #transactions-list li {
     display: flex;
     flex-wrap: wrap;

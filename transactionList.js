@@ -1,5 +1,10 @@
 const transactionsList = document.getElementById("transactions-list");
 const transactionSearch = document.getElementById("transaction-search");
+const showMoreTransactionsButton = document.getElementById(
+    "show-more-transactions"
+);
+const transactionBatchSize = 5;
+let visibleTransactionCount = transactionBatchSize;
 
 function extractTransactions() {
     const transactions = [];
@@ -29,6 +34,9 @@ function extractTransactions() {
 function listTransactions(transactions) {
     transactionsList.replaceChildren();
 
+    showMoreTransactionsButton.hidden =
+        transactions.length <= visibleTransactionCount;
+
     if (transactions.length === 0) {
         const emptyMessage = document.createElement("li");
         emptyMessage.textContent = transactionSearch.value.trim()
@@ -38,7 +46,7 @@ function listTransactions(transactions) {
         return;
     }
 
-    for (const transaction of transactions) {
+    for (const transaction of transactions.slice(0, visibleTransactionCount)) {
         const item = document.createElement("li");
         item.id = transaction.id;
         item.setAttribute("name", "transactions-list-item");
@@ -69,7 +77,7 @@ function listTransactions(transactions) {
 
 function deleteTransaction(id) {
     localStorage.removeItem(id);
-    document.getElementById(id)?.remove();
+    filterTransactions();
 }
 
 function filterTransactions() {
@@ -81,5 +89,12 @@ function filterTransactions() {
     listTransactions(matchingTransactions);
 }
 
-transactionSearch.addEventListener("input", filterTransactions);
+transactionSearch.addEventListener("input", () => {
+    visibleTransactionCount = transactionBatchSize;
+    filterTransactions();
+});
+showMoreTransactionsButton.addEventListener("click", () => {
+    visibleTransactionCount += transactionBatchSize;
+    filterTransactions();
+});
 filterTransactions();

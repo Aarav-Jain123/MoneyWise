@@ -4,6 +4,8 @@
 
 - Switch between light and dark themes; the app follows your system preference
   until you choose a theme, then remembers your choice in this browser.
+- Recent transactions show five entries at a time, with an option to reveal
+  five more.
 - Set one monthly spending budget and track actual spending against it.
 - Track a no-spend streak from recorded expense dates.
 - Earn persistent overall-savings badges at ₹100, ₹500, ₹1,000, ₹2,500,
