@@ -72,10 +72,21 @@ function initialiseDashboard() {
         return records;
     }
 
+    function formatDateKey(date) {
+        return [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-");
+    }
+
     function getTransactions() {
+        const today = formatDateKey(new Date());
+
         return readRecords("transaction_").filter(transaction =>
             Number.isFinite(Number(transaction.amount)) &&
-            Number(transaction.amount) >= 0
+            Number(transaction.amount) >= 0 &&
+            (!transaction.date || transaction.date <= today)
         );
     }
 
@@ -134,14 +145,8 @@ function initialiseDashboard() {
             const date = new Date(today);
             date.setDate(today.getDate() - i);
 
-            const key = [
-                date.getFullYear(),
-                String(date.getMonth() + 1).padStart(2, "0"),
-                String(date.getDate()).padStart(2, "0")
-            ].join("-");
-
             days.push({
-                key,
+                key: formatDateKey(date),
                 label: date.toLocaleDateString("en-IN", {
                     weekday: "short"
                 }),
