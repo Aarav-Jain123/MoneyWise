@@ -3,6 +3,10 @@ const goalAmountInput = document.getElementById("goal-amount");
 const goalDeadlineInput = document.getElementById("goal-deadline");
 const errorMessage = document.getElementById("error-message");
 const goalAlertID = document.getElementById("goal-alert");
+const submitButton = document.getElementById("goal-submit");
+const cancelEditButton = document.getElementById("cancel-goal-edit");
+
+let editingGoalId = null;
 
 const tomorrow = new Date();
 tomorrow.setDate(tomorrow.getDate() + 1);
@@ -26,9 +30,12 @@ goalForm.addEventListener("submit", (e) => {
     }
 
     errorMessage.textContent = "";
-    saveGoal(deadlineValue, goalAmount);
+    saveGoal(deadlineValue, goalAmount, editingGoalId);
+    resetGoalForm();
     renderGoals();
 });
+
+cancelEditButton.addEventListener("click", resetGoalForm);
 
 function formatDate(date) {
     const year = date.getFullYear();
@@ -62,10 +69,18 @@ function getDaysUntilDeadline(deadlineValue, currentDate = new Date()) {
     return Math.floor((deadlineUTC - currentUTC) / (1000 * 60 * 60 * 24));
 }
 
-function saveGoal(date, amount) {
+function saveGoal(date, amount, id) {
     const goal = { date, amount };
-    const id = `goal_${Date.now()}`;
-    localStorage.setItem(id, JSON.stringify(goal));
+    const goalId = id || `goal_${Date.now()}`;
+    localStorage.setItem(goalId, JSON.stringify(goal));
+}
+
+function resetGoalForm() {
+    editingGoalId = null;
+    goalForm.reset();
+    errorMessage.textContent = "";
+    submitButton.textContent = "Submit";
+    cancelEditButton.hidden = true;
 }
 
 function extractGoals() {
@@ -110,6 +125,31 @@ function renderGoals() {
         const dailyTarget = (goalAmount / noOfDays).toFixed(2);
         const goalMessage = document.createElement("p");
         goalMessage.textContent = `Save ₹${dailyTarget} per day for ${noOfDays} days (₹${goalAmount} goal by ${goal.date}).`;
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", () => {
+            editingGoalId = goal.id;
+            goalAmountInput.value = goal.amount;
+            goalDeadlineInput.value = goal.date;
+            errorMessage.textContent = "";
+            submitButton.textContent = "Save changes";
+            cancelEditButton.hidden = false;
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", () => {
+            localStorage.removeItem(goal.id);
+            if (editingGoalId === goal.id) {
+                resetGoalForm();
+            }
+            renderGoals();
+        });
+
+        goalMessage.append(editButton, deleteButton);
         goalAlertID.appendChild(goalMessage);
     }
 }

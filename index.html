@@ -7,6 +7,8 @@
     <title>Money wise</title>
 </head>
 <body>
+    <p id="last-checked"></p>
+
     <form id="goal-form">
         <label for="goal-amount">Your saving goal: </label>
         <input type="number" name="goal-amount" id="goal-amount" min="1"><br/>
@@ -14,12 +16,13 @@
         <label for="goal-deadline">Goal deadline</label>
     <input type="date" name="goal-deadline" id="goal-deadline" required /><br/>
         
-        <button type="submit">Submit</button>
+        <button type="submit" id="goal-submit">Submit</button>
+        <button type="button" id="cancel-goal-edit" hidden>Cancel edit</button>
     </form>
     <hr/>
 
     <p id="error-message" role="alert"></p>
-    <div id="goal-alert" aria-live="polite"></div>
+    <div id="goal-alert"></div>
     <hr/>
     <form id="pocket-money-form">
     <label for="amount">Amount</label>
@@ -68,6 +71,7 @@
 
     <script type="module" src="transactionFormHandler.js"></script>
     <script type="module" src="goalFormHandler.js"></script>
+    <script type="module" src="inactivityTracker.js"></script>
 
 </body>
 </html>
