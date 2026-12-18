@@ -1,1 +1,14 @@
 -- In course of this project, these will be all the prompts I have given to AI to assist me during the build of this project.
+
+To GPT-6-Luna: 
+Role: You are a systems engineering, excelling in JavaScript. 
+Task: Look at all 4 of my JavaScript files.
+Look for missing edge cases, nuances and where my logic fails
+Make the codebase more robust and capable of handling any case.
+
+To Chatgpt-6 instant:
+- Your role is a front end developer explicitly good at css
+- you are working on [$github](app://connector_76869538009648d5b282a4bb21c3d157) moneywise
+- create an interface which is A playful, colorful, kid-friendly “smart piggy bank” theme will make MoneyWise stand out and feel like a real product rather than a basic form and which is futuristic at the same time,
+- add labeled charts, and a progress bar showing progress towards the goal,
+- you can change the HTML structure if u want to, I created with the intention of a working prototype

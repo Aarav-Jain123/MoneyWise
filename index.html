@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -63,7 +63,7 @@
   <label for="transaction-search">Search transactions</label>
   <input type="search" id="transaction-search" placeholder="Search date, amount, category, or note">
   <ul name="transactions-list" id="transactions-list">
-    <!-- <li class="transactions-list-item"></li> -->
+    <li class="transactions-list-item"></li>
   </ul>
 </div>
 
@@ -73,5 +73,261 @@
     <script type="module" src="goalFormHandler.js"></script>
     <script type="module" src="inactivityTracker.js"></script>
 
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f5ff">
+    <title>MoneyWise | My Smart Piggy Bank</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#">
+                <span class="brand-icon">🐷</span>
+                <span>MoneyWise</span>
+            </a>
+
+            <p class="sidebar-label">YOUR SPACE</p>
+            <a class="nav-link active" href="#overview">⌂ <span>Overview</span></a>
+            <a class="nav-link" href="#transactions">↕ <span>Transactions</span></a>
+            <a class="nav-link" href="#goals">☆ <span>My goals</span></a>
+
+            <div class="sidebar-bottom">
+                <div class="tip-card">
+                    <span class="tip-icon">💡</span>
+                    <strong>Little steps add up!</strong>
+                    <p>Every time you save, you're getting closer to something you want.</p>
+                </div>
+                <p class="sidebar-footer">Made for smarter money habits.</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL MONEY SPACE</p>
+                    <h1>Hey, money manager! <span>👋</span></h1>
+                    <p class="subtitle">Here's how your pocket money is doing.</p>
+                </div>
+                <div class="topbar-pig">🐽</div>
+            </header>
+
+            <section id="overview">
+                <div class="section-heading">
+                    <div>
+                        <h2>Your money at a glance</h2>
+                        <p>Every rupee has a story.</p>
+                    </div>
+                    <span class="updated-label" id="last-checked"></span>
+                </div>
+
+                <div class="summary-grid">
+                    <article class="summary-card balance-card">
+                        <div class="summary-top">
+                            <span class="summary-label">Available balance</span>
+                            <span class="summary-emoji">💰</span>
+                        </div>
+                        <p class="summary-value" id="total-balance">₹0</p>
+                        <p class="summary-note">Your money right now</p>
+                    </article>
+
+                    <article class="summary-card income-card">
+                        <div class="summary-top">
+                            <span class="summary-label">Money received</span>
+                            <span class="summary-emoji">🌱</span>
+                        </div>
+                        <p class="summary-value" id="total-income">₹0</p>
+                        <p class="summary-note">All your money in</p>
+                    </article>
+
+                    <article class="summary-card expense-card">
+                        <div class="summary-top">
+                            <span class="summary-label">Money spent</span>
+                            <span class="summary-emoji">🛍️</span>
+                        </div>
+                        <p class="summary-value" id="total-expense">₹0</p>
+                        <p class="summary-note">All your money out</p>
+                    </article>
+                </div>
+
+                <div class="charts-grid">
+                    <article class="panel activity-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Money activity</h2>
+                                <p>Your income and spending over the last 7 days.</p>
+                            </div>
+                            <span class="panel-icon">📈</span>
+                        </div>
+                        <div id="weekly-chart" class="weekly-chart">
+                            <p class="empty-chart">Your activity chart will appear here.</p>
+                        </div>
+                        <div class="chart-legend">
+                            <span><i class="legend-dot income-dot"></i> Money in</span>
+                            <span><i class="legend-dot expense-dot"></i> Money out</span>
+                        </div>
+                    </article>
+
+                    <article class="panel category-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Where it goes</h2>
+                                <p>Your spending by category.</p>
+                            </div>
+                            <span class="panel-icon">🧩</span>
+                        </div>
+                        <div class="category-content">
+                            <div id="category-chart" class="donut-chart">
+                                <div class="donut-hole">
+                                    <span>SPENT</span>
+                                    <strong id="category-total">₹0</strong>
+                                </div>
+                            </div>
+                            <div id="category-legend" class="category-legend">
+                                <p class="empty-chart">Add transactions to see your categories.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="goals" class="panel goals-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Your saving goals <span>⭐</span></h2>
+                        <p>Give your savings something to aim for.</p>
+                    </div>
+                    <span class="panel-icon">🎯</span>
+                </div>
+
+                <div class="goal-layout">
+                    <div class="goal-intro">
+                        <div class="goal-illustration">🐷</div>
+                        <h3>Dream it. Save for it.</h3>
+                        <p>Set a target and keep track of your progress.</p>
+                    </div>
+
+                    <div class="goal-form-area">
+                        <form id="goal-form" class="embedded-form">
+                            <div class="field-group">
+                                <label for="goal-amount">Your saving goal (₹)</label>
+                                <input type="number" name="goal-amount" id="goal-amount" min="1" placeholder="e.g. 2000">
+                            </div>
+
+                            <div class="field-group">
+                                <label for="goal-deadline">Goal deadline</label>
+                                <input type="date" name="goal-deadline" id="goal-deadline" required>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" id="goal-submit" class="primary-button">Add my goal</button>
+                                <button type="button" id="cancel-goal-edit" class="secondary-button" hidden>Cancel edit</button>
+                            </div>
+                        </form>
+                        <p id="error-message" role="alert" class="error-message"></p>
+                        <div id="goal-alert" class="goal-list"></div>
+                    </div>
+                </div>
+
+                <div id="goal-progress-list" class="goal-progress-list"></div>
+            </section>
+
+            <section class="panel transaction-panel" id="transactions">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Add a transaction</h2>
+                        <p>Keep track of the money coming in and going out.</p>
+                    </div>
+                    <span class="panel-icon">✏️</span>
+                </div>
+
+                <form id="pocket-money-form" class="transaction-form">
+                    <div class="field-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" id="amount" name="amount" placeholder="Enter amount" min="1" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="date">Date</label>
+                        <input type="date" name="date" id="date" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label>Money in / out</label>
+                        <div class="money-direction">
+                            <label class="direction-option income-option" for="in">
+                                <input type="radio" name="in-out" id="in" value="IN" required>
+                                <span>＋ Money in</span>
+                            </label>
+                            <label class="direction-option expense-option" for="out">
+                                <input type="radio" name="in-out" id="out" value="OUT" required>
+                                <span>－ Money out</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="category">Category</label>
+                        <select name="category" id="category" required>
+                            <option value="pocket-money">Pocket Money</option>
+                            <option value="food-and-snacks">Food and snacks</option>
+                            <option value="travel">Travel</option>
+                            <option value="books">Books</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group full-width">
+                        <label for="note">Note</label>
+                        <textarea name="note" id="note" placeholder="What was this transaction for?"></textarea>
+                    </div>
+
+                    <div class="form-actions full-width">
+                        <button type="submit" id="transaction-submit" class="primary-button">Save transaction</button>
+                        <button type="button" id="cancel-transaction-edit" class="secondary-button" hidden>Cancel edit</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel recent-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent transactions</h2>
+                        <p>Your money activity, all in one place.</p>
+                    </div>
+                    <span class="panel-icon">📋</span>
+                </div>
+
+                <div name="card" class="transactions-card">
+                    <label class="search-label" for="transaction-search">Find a transaction</label>
+                    <input type="search" id="transaction-search" placeholder="Search date, amount, category, or note">
+                    <ul name="transactions-list" id="transactions-list">
+                        <!-- <li class="transactions-list-item"></li> -->
+                    </ul>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <span>🐷 MoneyWise</span>
+                <span>Small savings. Big possibilities.</span>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Your original JavaScript files: unchanged -->
+    <script type="module" src="transactionList.js"></script>
+    <script type="module" src="transactionFormHandler.js"></script>
+    <script type="module" src="goalFormHandler.js"></script>
+    <script type="module" src="inactivityTracker.js"></script>
+
+    <!-- New dashboard visualisation code -->
+    <script src="dashboard.js" defer></script>
 </body>
 </html>
