@@ -768,11 +768,9 @@ textarea {
     border-bottom: 1px solid var(--border);
     background: var(--background);
     color: var(--muted);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.04em;
     text-align: left;
-    text-transform: uppercase;
 }
 
 .transaction-table td {
@@ -839,7 +837,7 @@ textarea {
 }
 
 .transaction-actions-heading,
-.transaction-table td:last-child {
+.transaction-table tbody tr:not(.empty-transactions) td:last-child {
     text-align: right;
 }
 
