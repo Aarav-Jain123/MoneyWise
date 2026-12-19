@@ -725,79 +725,131 @@ textarea {
     margin-top: 8px;
 }
 
-.transaction-list-heading {
-    display: grid;
-    grid-template-columns:
-        minmax(90px, 1fr)
-        minmax(80px, 0.8fr)
-        minmax(110px, 1.2fr)
-        minmax(75px, 0.8fr)
-        minmax(100px, 1.4fr)
-        auto;
-    align-items: center;
+.transaction-table-scroll {
+    overflow-x: auto;
     margin-top: 18px;
-    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.transaction-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.transaction-date-column {
+    width: 14%;
+}
+
+.transaction-type-column {
+    width: 14%;
+}
+
+.transaction-category-column {
+    width: 16%;
+}
+
+.transaction-amount-column {
+    width: 14%;
+}
+
+.transaction-note-column {
+    width: 24%;
+}
+
+.transaction-actions-column {
+    width: 18%;
+}
+
+.transaction-table th {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--background);
     color: var(--muted);
     font-size: 10px;
     font-weight: 800;
-    gap: 12px;
+    letter-spacing: 0.04em;
+    text-align: left;
+    text-transform: uppercase;
 }
 
-#transactions-list {
-    display: grid;
-    gap: 8px;
-    padding: 0;
-    margin: 8px 0 0;
-    list-style: none;
+.transaction-table td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.transaction-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.transaction-table tbody tr:not(.empty-transactions):hover {
+    background: var(--background);
 }
 
 #show-more-transactions {
     margin-top: 12px;
 }
 
-#transactions-list li {
-    display: grid;
-    grid-template-columns:
-        minmax(90px, 1fr)
-        minmax(80px, 0.8fr)
-        minmax(110px, 1.2fr)
-        minmax(75px, 0.8fr)
-        minmax(100px, 1.4fr)
-        auto;
-    align-items: center;
-    gap: 12px;
-    padding: 14px;
-    border: 1px solid #f0edf5;
-    border-radius: 13px;
-    background: #fff;
-    font-size: 12px;
-}
-
 .empty-transactions {
-    grid-column: 1 / -1;
+    color: var(--muted);
+    text-align: center;
 }
 
-.transaction-date,
-.transaction-type,
-.transaction-category,
-.transaction-amount {
-    min-width: 0;
-    overflow-wrap: anywhere;
+.transaction-table .transaction-amount {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
-.transaction-note {
-    min-width: 0;
+.transaction-type {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.transaction-type-income {
+    background: var(--mint);
+    color: var(--mint-dark);
+}
+
+.transaction-type-expense {
+    background: var(--coral);
+    color: var(--coral-dark);
+}
+
+.transaction-category {
+    display: block;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
+.transaction-note {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.transaction-actions-heading,
+.transaction-table td:last-child {
+    text-align: right;
+}
+
 .transaction-actions {
     display: flex;
+    justify-content: flex-end;
     gap: 8px;
 }
 
-#transactions-list li button,
+#transactions-list button,
 .goal-list button {
     padding: 7px 10px;
     border: 0;
@@ -808,7 +860,7 @@ textarea {
     font-weight: 800;
 }
 
-#transactions-list li button:hover,
+#transactions-list button:hover,
 .goal-list button:hover {
     background: #e4dfff;
 }
@@ -907,40 +959,34 @@ textarea {
         flex-wrap: wrap;
     }
 
-    .transaction-list-heading {
-        display: none;
+    .transaction-table {
+        min-width: 560px;
     }
 
-    #transactions-list li {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 8px;
+    .transaction-table th,
+    .transaction-table td {
+        padding-right: 6px;
+        padding-left: 6px;
     }
 
-    #transactions-list li:not(.empty-transactions) > span {
-        display: grid;
-        grid-template-columns: 90px minmax(0, 1fr);
-        align-items: center;
-        gap: 8px;
+    .transaction-table td {
+        font-size: 11px;
     }
 
-    #transactions-list li:not(.empty-transactions) > span::before {
-        content: attr(data-label);
-        color: var(--muted);
-        font-weight: 800;
+    .transaction-type {
+        padding: 4px 6px;
+        font-size: 9px;
     }
 
     .transaction-actions {
-        display: flex;
-        align-items: center;
-        justify-content: end;
+        gap: 4px;
     }
 
-    .transaction-actions::before {
-        content: attr(data-label);
-        margin-right: auto;
-        color: var(--muted);
-        font-weight: 800;
+    #transactions-list button {
+        padding: 6px 7px;
+        font-size: 9px;
     }
+
 }
 
 @media (max-width: 460px) {
@@ -1199,8 +1245,7 @@ html[data-theme="dark"] {
 html[data-theme="dark"] .sidebar,
 html[data-theme="dark"] .panel,
 html[data-theme="dark"] .goal-progress-item,
-html[data-theme="dark"] .goal-list > *,
-html[data-theme="dark"] #transactions-list li {
+html[data-theme="dark"] .goal-list > * {
     border-color: var(--border);
     background: var(--surface);
 }
@@ -1309,7 +1354,7 @@ html[data-theme="dark"] .secondary-button {
 }
 
 html[data-theme="dark"] .secondary-button:hover,
-html[data-theme="dark"] #transactions-list li button,
+html[data-theme="dark"] #transactions-list button,
 html[data-theme="dark"] .goal-list button {
     background: #39334f;
     color: #d3cbff;

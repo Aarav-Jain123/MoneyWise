@@ -4,6 +4,12 @@ const transactionSearch = document.getElementById("transaction-search");
 const showMoreTransactionsButton = document.getElementById(
     "show-more-transactions"
 );
+const transactionMoneyFormat = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
+});
 const transactionBatchSize = 5;
 let visibleTransactionCount = transactionBatchSize;
 
@@ -40,57 +46,62 @@ function listTransactions(transactions) {
         transactions.length <= visibleTransactionCount;
 
     if (transactions.length === 0) {
-        const emptyMessage = document.createElement("li");
-        emptyMessage.className = "empty-transactions";
-        emptyMessage.textContent = transactionSearch.value.trim()
+        const emptyRow = document.createElement("tr");
+        emptyRow.className = "empty-transactions";
+
+        const emptyCell = document.createElement("td");
+        emptyCell.colSpan = 6;
+        emptyCell.textContent = transactionSearch.value.trim()
             ? "No matching transactions."
             : "No transactions yet.";
-        transactionsList.appendChild(emptyMessage);
+        emptyRow.appendChild(emptyCell);
+        transactionsList.appendChild(emptyRow);
         return;
     }
 
     for (const transaction of transactions.slice(0, visibleTransactionCount)) {
-        const item = document.createElement("li");
+        const item = document.createElement("tr");
         item.id = transaction.id;
         item.setAttribute("name", "transactions-list-item");
 
         const date = document.createElement("span");
         date.className = "transaction-date";
-        date.dataset.label = "Date";
         date.textContent = transaction.date;
-        item.appendChild(date);
+        appendCell(item, date);
 
         const type = document.createElement("span");
-        type.className = "transaction-type";
-        type.dataset.label = "Type";
+        type.className = `transaction-type ${
+            transaction.money === "in" ? "transaction-type-income" : "transaction-type-expense"
+        }`;
         type.textContent = transaction.money === "in" ? "Money in" : "Money out";
-        item.appendChild(type);
+        appendCell(item, type);
 
         const category = document.createElement("span");
         category.className = "transaction-category";
-        category.dataset.label = "Category";
-        category.textContent = transaction.category;
-        item.appendChild(category);
+        category.textContent = String(transaction.category ?? "")
+            .split("-")
+            .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(" ")
+            .replace("And", "&");
+        appendCell(item, category);
 
         const amount = document.createElement("span");
-        amount.className = "transaction-amount";
-        amount.dataset.label = "Amount";
-        amount.textContent = transaction.amount;
-        item.appendChild(amount);
+        amount.textContent = transactionMoneyFormat.format(
+            Number(transaction.amount)
+        );
+        appendCell(item, amount, "transaction-amount");
 
         const note = document.createElement("span");
         note.className = "transaction-note";
-        note.dataset.label = "Note";
         note.textContent =
             !transaction.note || transaction.note === "No description"
                 ? "—"
                 : transaction.note;
         if (note.textContent !== "—") note.title = note.textContent;
-        item.appendChild(note);
+        appendCell(item, note);
 
         const actions = document.createElement("div");
         actions.className = "transaction-actions";
-        actions.dataset.label = "Actions";
 
         const editButton = document.createElement("button");
         editButton.type = "button";
@@ -107,9 +118,16 @@ function listTransactions(transactions) {
         deleteButton.textContent = "Delete";
         deleteButton.addEventListener("click", () => deleteTransaction(transaction.id));
         actions.appendChild(deleteButton);
-        item.appendChild(actions);
+        appendCell(item, actions);
         transactionsList.appendChild(item);
     }
+}
+
+function appendCell(row, content, className = "") {
+    const cell = document.createElement("td");
+    cell.className = className;
+    cell.appendChild(content);
+    row.appendChild(cell);
 }
 
 function deleteTransaction(id) {

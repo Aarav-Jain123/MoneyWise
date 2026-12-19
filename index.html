@@ -323,16 +323,29 @@
                 <div name="card" class="transactions-card">
                     <label class="search-label" for="transaction-search">Find a transaction</label>
                     <input type="search" id="transaction-search" placeholder="Search date, amount, category, or note">
-                    <div class="transaction-list-heading" aria-hidden="true">
-                        <span>Date</span>
-                        <span>Type</span>
-                        <span>Category</span>
-                        <span>Amount</span>
-                        <span>Note</span>
-                        <span>Actions</span>
+                    <div class="transaction-table-scroll">
+                        <table class="transaction-table">
+                            <colgroup>
+                                <col class="transaction-date-column">
+                                <col class="transaction-type-column">
+                                <col class="transaction-category-column">
+                                <col class="transaction-amount-column">
+                                <col class="transaction-note-column">
+                                <col class="transaction-actions-column">
+                            </colgroup>
+                            <thead class="transaction-list-heading" hidden>
+                                <tr>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col" class="transaction-amount">Amount</th>
+                                    <th scope="col">Note</th>
+                                    <th scope="col" class="transaction-actions-heading">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody name="transactions-list" id="transactions-list"></tbody>
+                        </table>
                     </div>
-                    <ul name="transactions-list" id="transactions-list">
-                    </ul>
                     <button type="button" id="show-more-transactions" class="secondary-button" aria-controls="transactions-list" hidden>
                         Show 5 more transactions
                     </button>
