@@ -727,7 +727,13 @@ textarea {
 
 .transaction-list-heading {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    grid-template-columns:
+        minmax(90px, 1fr)
+        minmax(80px, 0.8fr)
+        minmax(110px, 1.2fr)
+        minmax(75px, 0.8fr)
+        minmax(100px, 1.4fr)
+        auto;
     align-items: center;
     margin-top: 18px;
     padding: 0 14px;
@@ -751,7 +757,13 @@ textarea {
 
 #transactions-list li {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    grid-template-columns:
+        minmax(90px, 1fr)
+        minmax(80px, 0.8fr)
+        minmax(110px, 1.2fr)
+        minmax(75px, 0.8fr)
+        minmax(100px, 1.4fr)
+        auto;
     align-items: center;
     gap: 12px;
     padding: 14px;
@@ -761,7 +773,14 @@ textarea {
     font-size: 12px;
 }
 
-.transaction-details {
+.empty-transactions {
+    grid-column: 1 / -1;
+}
+
+.transaction-date,
+.transaction-type,
+.transaction-category,
+.transaction-amount {
     min-width: 0;
     overflow-wrap: anywhere;
 }
@@ -897,14 +916,30 @@ textarea {
         gap: 8px;
     }
 
-    .transaction-note::before {
-        content: "Short note: ";
+    #transactions-list li:not(.empty-transactions) > span {
+        display: grid;
+        grid-template-columns: 90px minmax(0, 1fr);
+        align-items: center;
+        gap: 8px;
+    }
+
+    #transactions-list li:not(.empty-transactions) > span::before {
+        content: attr(data-label);
         color: var(--muted);
         font-weight: 800;
     }
 
     .transaction-actions {
-        justify-content: flex-end;
+        display: flex;
+        align-items: center;
+        justify-content: end;
+    }
+
+    .transaction-actions::before {
+        content: attr(data-label);
+        margin-right: auto;
+        color: var(--muted);
+        font-weight: 800;
     }
 }
 

@@ -41,6 +41,7 @@ function listTransactions(transactions) {
 
     if (transactions.length === 0) {
         const emptyMessage = document.createElement("li");
+        emptyMessage.className = "empty-transactions";
         emptyMessage.textContent = transactionSearch.value.trim()
             ? "No matching transactions."
             : "No transactions yet.";
@@ -52,13 +53,34 @@ function listTransactions(transactions) {
         const item = document.createElement("li");
         item.id = transaction.id;
         item.setAttribute("name", "transactions-list-item");
-        const details = document.createElement("span");
-        details.className = "transaction-details";
-        details.textContent = `${transaction.date}; Amount: ${transaction.amount}; Category: ${transaction.category}; Money in/out: ${transaction.money}; `;
-        item.appendChild(details);
+
+        const date = document.createElement("span");
+        date.className = "transaction-date";
+        date.dataset.label = "Date";
+        date.textContent = transaction.date;
+        item.appendChild(date);
+
+        const type = document.createElement("span");
+        type.className = "transaction-type";
+        type.dataset.label = "Type";
+        type.textContent = transaction.money === "in" ? "Money in" : "Money out";
+        item.appendChild(type);
+
+        const category = document.createElement("span");
+        category.className = "transaction-category";
+        category.dataset.label = "Category";
+        category.textContent = transaction.category;
+        item.appendChild(category);
+
+        const amount = document.createElement("span");
+        amount.className = "transaction-amount";
+        amount.dataset.label = "Amount";
+        amount.textContent = transaction.amount;
+        item.appendChild(amount);
 
         const note = document.createElement("span");
         note.className = "transaction-note";
+        note.dataset.label = "Note";
         note.textContent =
             !transaction.note || transaction.note === "No description"
                 ? "—"
@@ -68,6 +90,7 @@ function listTransactions(transactions) {
 
         const actions = document.createElement("div");
         actions.className = "transaction-actions";
+        actions.dataset.label = "Actions";
 
         const editButton = document.createElement("button");
         editButton.type = "button";
