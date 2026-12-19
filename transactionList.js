@@ -1,4 +1,5 @@
 const transactionsList = document.getElementById("transactions-list");
+const transactionListHeading = document.querySelector(".transaction-list-heading");
 const transactionSearch = document.getElementById("transaction-search");
 const showMoreTransactionsButton = document.getElementById(
     "show-more-transactions"
@@ -33,6 +34,7 @@ function extractTransactions() {
 
 function listTransactions(transactions) {
     transactionsList.replaceChildren();
+    transactionListHeading.hidden = transactions.length === 0;
 
     showMoreTransactionsButton.hidden =
         transactions.length <= visibleTransactionCount;
@@ -50,11 +52,22 @@ function listTransactions(transactions) {
         const item = document.createElement("li");
         item.id = transaction.id;
         item.setAttribute("name", "transactions-list-item");
-        item.append(
-            document.createTextNode(
-                `${transaction.date}; Amount: ${transaction.amount}; Category: ${transaction.category}; Money in/out: ${transaction.money}; `
-            )
-        );
+        const details = document.createElement("span");
+        details.className = "transaction-details";
+        details.textContent = `${transaction.date}; Amount: ${transaction.amount}; Category: ${transaction.category}; Money in/out: ${transaction.money}; `;
+        item.appendChild(details);
+
+        const note = document.createElement("span");
+        note.className = "transaction-note";
+        note.textContent =
+            !transaction.note || transaction.note === "No description"
+                ? "—"
+                : transaction.note;
+        if (note.textContent !== "—") note.title = note.textContent;
+        item.appendChild(note);
+
+        const actions = document.createElement("div");
+        actions.className = "transaction-actions";
 
         const editButton = document.createElement("button");
         editButton.type = "button";
@@ -64,13 +77,14 @@ function listTransactions(transactions) {
                 new CustomEvent("transaction-edit", { detail: transaction })
             );
         });
-        item.appendChild(editButton);
+        actions.appendChild(editButton);
 
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
         deleteButton.textContent = "Delete";
         deleteButton.addEventListener("click", () => deleteTransaction(transaction.id));
-        item.appendChild(deleteButton);
+        actions.appendChild(deleteButton);
+        item.appendChild(actions);
         transactionsList.appendChild(item);
     }
 }

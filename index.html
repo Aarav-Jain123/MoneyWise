@@ -323,8 +323,12 @@
                 <div name="card" class="transactions-card">
                     <label class="search-label" for="transaction-search">Find a transaction</label>
                     <input type="search" id="transaction-search" placeholder="Search date, amount, category, or note">
+                    <div class="transaction-list-heading" aria-hidden="true">
+                        <span>Transaction</span>
+                        <span>Short note</span>
+                        <span>Actions</span>
+                    </div>
                     <ul name="transactions-list" id="transactions-list">
-                        <!-- <li class="transactions-list-item"></li> -->
                     </ul>
                     <button type="button" id="show-more-transactions" class="secondary-button" aria-controls="transactions-list" hidden>
                         Show 5 more transactions

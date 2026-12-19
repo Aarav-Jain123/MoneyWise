@@ -33,8 +33,8 @@ Screenshots below use fictional demo data.
   budget, goals, and streak. Suggestions are generated in the browser and are
   not sent to an AI service.
 - **Transaction history:** Add, edit, delete, and search transactions. The
-  newest five appear first; choose **Show 5 more transactions** to reveal five
-  older entries at a time.
+  newest five appear first with their short notes; choose **Show 5 more
+  transactions** to reveal five older entries at a time.
 - **Light and dark themes:** Choose a theme or follow your device's color
   preference. Your choice is remembered in the browser.
 - **Last-visit indicator:** See how long ago you last opened the app.
